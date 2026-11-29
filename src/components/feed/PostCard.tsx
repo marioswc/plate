@@ -36,7 +36,7 @@ interface PostCardProps {
   onLike?: (postId: string) => void;
   onComment?: (postId: string) => void;
   onFollow?: (authorId: string) => void;
-  onPressRoutine?: (routineId: string) => void;
+  onDelete?: (postId: string) => void;
 }
 
 export function PostCard({
@@ -45,7 +45,7 @@ export function PostCard({
   onLike,
   onComment,
   onFollow,
-  onPressRoutine,
+  onDelete,
 }: PostCardProps) {
   const [aspectRatio, setAspectRatio] = useState(4 / 3);
 
@@ -71,7 +71,21 @@ export function PostCard({
           </View>
         </View>
 
-        {!isOwnPost ? (
+        {isOwnPost ? (
+          onDelete ? (
+            <Pressable
+              onPress={() => onDelete(post.id)}
+              hitSlop={8}
+              style={({ pressed }) => [pressed && globalStyles.btnPressed]}
+            >
+              <Ionicons
+                name="trash-outline"
+                size={18}
+                color={Colors.textSecondary}
+              />
+            </Pressable>
+          ) : null
+        ) : (
           <Pressable
             onPress={() => onFollow?.(post.authorId)}
             hitSlop={8}
@@ -89,27 +103,20 @@ export function PostCard({
               {post.following ? "Following" : "Follow"}
             </Text>
           </Pressable>
-        ) : null}
+        )}
       </View>
 
       {post.content ? <Text style={styles.content}>{post.content}</Text> : null}
 
       {post.routineName ? (
-        <Pressable
-          onPress={() => post.routineId && onPressRoutine?.(post.routineId)}
-          disabled={!post.routineId || !onPressRoutine}
-          style={({ pressed }) => [
-            styles.routineTag,
-            pressed && globalStyles.btnPressed,
-          ]}
-        >
+        <View style={styles.routineTag}>
           <Ionicons
             name="barbell-outline"
             size={14}
             color={Colors.textSecondary}
           />
           <Text style={styles.routineText}>{post.routineName}</Text>
-        </Pressable>
+        </View>
       ) : null}
 
       {post.imageUrl ? (
