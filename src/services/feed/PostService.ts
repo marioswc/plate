@@ -249,16 +249,23 @@ function formatRelativeTime(isoDate: string): string {
 
 export async function getFeedPosts(
   currentUserUid?: string,
+  authorUid?: string,
 ): Promise<FeedResult<FeedPost[]>> {
+  let postsQuery = supabase
+    .from("posts")
+    .select(
+      "post_id, user_uid, message, photo_url, routine_id, created_at, author:users!user_uid(username, full_name, avatar_url), routines(name), likes_post(user_uid), post_comments(comment_id)",
+    )
+    .order("created_at", { ascending: false })
+    .limit(30);
+
+  if (authorUid) {
+    postsQuery = postsQuery.eq("user_uid", authorUid);
+  }
+
   const [postsRes, followingRes] = await Promise.all([
-    supabase
-      .from("posts")
-      .select(
-        "post_id, user_uid, message, photo_url, routine_id, created_at, author:users!user_uid(username, full_name, avatar_url), routines(name), likes_post(user_uid), post_comments(comment_id)",
-      )
-      .order("created_at", { ascending: false })
-      .limit(30),
-    currentUserUid
+    postsQuery,
+    currentUserUid && authorUid !== currentUserUid
       ? supabase
           .from("following_list")
           .select("following_id")

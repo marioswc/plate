@@ -1,3 +1,4 @@
+import { FeedPost, PostCard } from "@/components/feed/PostCard";
 import {
   Colors,
   FontSize,
@@ -6,6 +7,7 @@ import {
   Radius,
   Spacing,
 } from "@/constant/theme";
+import { useFeedPosts } from "@/hooks/feed/useFeedPosts";
 import { useUserProfile } from "@/hooks/profile/useUserProfile";
 import { useAuth } from "@/provider/AuthProvider";
 import { logoutService } from "@/services/auth/LogoutService";
@@ -16,7 +18,9 @@ import { useCallback, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
+  FlatList,
   Pressable,
+  RefreshControl,
   StyleSheet,
   Text,
   View,
@@ -24,8 +28,21 @@ import {
 
 export default function ProfileScreen() {
   const { session } = useAuth();
-  const { profile, loading, error, refetch } = useUserProfile(session?.user.id);
+  const userId = session?.user.id;
+  const { profile, loading, error, refetch } = useUserProfile(userId);
+  const {
+    posts,
+    loading: postsLoading,
+    error: postsError,
+    refetch: refetchPosts,
+    removePost,
+    toggleLike,
+  } = useFeedPosts(userId, {
+    authorUid: userId,
+    enabled: Boolean(userId),
+  });
   const [loggingOut, setLoggingOut] = useState(false);
+  const [refreshing, setRefreshing] = useState(false);
   const isFirstFocus = useRef(true);
   const noProfilePicture = require("@/assets/images/no-profile-picture.jpeg");
 
@@ -36,8 +53,15 @@ export default function ProfileScreen() {
         return;
       }
       refetch();
-    }, [refetch]),
+      refetchPosts();
+    }, [refetch, refetchPosts]),
   );
+
+  const handleRefresh = useCallback(async () => {
+    setRefreshing(true);
+    await Promise.all([refetch(), refetchPosts()]);
+    setRefreshing(false);
+  }, [refetch, refetchPosts]);
 
   if (loading && !profile) {
     return (
@@ -81,84 +105,156 @@ export default function ProfileScreen() {
     ]);
   };
 
+  const handleDeletePost = (post: FeedPost) => {
+    Alert.alert("Delete post", "Are you sure you want to delete this post?", [
+      { text: "Cancel", style: "cancel" },
+      {
+        text: "Delete",
+        style: "destructive",
+        onPress: () => removePost(post),
+      },
+    ]);
+  };
+
   return (
-    <View style={[globalStyles.screenPadded, styles.container]}>
-      <View style={styles.topBar}>
-        <Pressable
-          onPress={handleEditProfile}
-          disabled={loggingOut}
-          hitSlop={8}
-          style={({ pressed }) => [
-            styles.editButton,
-            pressed && globalStyles.btnPressed,
-          ]}
-        >
-          <Ionicons name="create-outline" size={16} color={Colors.text} />
-          <Text style={styles.editButtonText}>Edit profile</Text>
-        </Pressable>
-
-        <Pressable
-          onPress={handleLogout}
-          disabled={loggingOut}
-          hitSlop={8}
-          style={({ pressed }) => [
-            styles.logoutButton,
-            pressed && globalStyles.btnPressed,
-            loggingOut && styles.buttonDisabled,
-          ]}
-        >
-          {loggingOut ? (
-            <ActivityIndicator size="small" color={Colors.danger} />
-          ) : (
-            <Ionicons name="log-out-outline" size={16} color={Colors.danger} />
-          )}
-          <Text style={styles.logoutButtonText}>Log out</Text>
-        </Pressable>
-      </View>
-
-      <View style={styles.header}>
-        <Image
-          source={
-            profile.avatar_url ? { uri: profile.avatar_url } : noProfilePicture
-          }
-          style={styles.avatar}
-          contentFit="cover"
-        />
-
-        <View style={styles.info}>
+    <View style={globalStyles.screenPadded}>
+      <FlatList
+        data={posts}
+        keyExtractor={(item) => item.id}
+        showsVerticalScrollIndicator={false}
+        refreshControl={
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={handleRefresh}
+            tintColor={Colors.primary}
+          />
+        }
+        ListHeaderComponent={
           <View>
-            <Text style={styles.fullName} numberOfLines={1}>
-              {profile.full_name}
-            </Text>
-            <Text style={styles.username} numberOfLines={1}>
-              @{profile.username}
-            </Text>
-          </View>
+            <View style={styles.topBar}>
+              <Pressable
+                onPress={handleEditProfile}
+                disabled={loggingOut}
+                hitSlop={8}
+                style={({ pressed }) => [
+                  styles.editButton,
+                  pressed && globalStyles.btnPressed,
+                ]}
+              >
+                <Ionicons name="create-outline" size={16} color={Colors.text} />
+                <Text style={styles.editButtonText}>Edit profile</Text>
+              </Pressable>
 
-          <View style={styles.statsRow}>
-            <View>
-              <Text style={styles.statValue}>{profile.followers_count}</Text>
-              <Text style={styles.statLabel}>Followers</Text>
+              <Pressable
+                onPress={handleLogout}
+                disabled={loggingOut}
+                hitSlop={8}
+                style={({ pressed }) => [
+                  styles.logoutButton,
+                  pressed && globalStyles.btnPressed,
+                  loggingOut && styles.buttonDisabled,
+                ]}
+              >
+                {loggingOut ? (
+                  <ActivityIndicator size="small" color={Colors.danger} />
+                ) : (
+                  <Ionicons
+                    name="log-out-outline"
+                    size={16}
+                    color={Colors.danger}
+                  />
+                )}
+                <Text style={styles.logoutButtonText}>Log out</Text>
+              </Pressable>
             </View>
 
-            <View>
-              <Text style={styles.statValue}>{profile.following_count}</Text>
-              <Text style={styles.statLabel}>Following</Text>
+            <View style={styles.header}>
+              <Image
+                source={
+                  profile.avatar_url
+                    ? { uri: profile.avatar_url }
+                    : noProfilePicture
+                }
+                style={styles.avatar}
+                contentFit="cover"
+              />
+
+              <View style={styles.info}>
+                <View>
+                  <Text style={styles.fullName} numberOfLines={1}>
+                    {profile.full_name}
+                  </Text>
+                  <Text style={styles.username} numberOfLines={1}>
+                    @{profile.username}
+                  </Text>
+                </View>
+
+                <View style={styles.statsRow}>
+                  <View>
+                    <Text style={styles.statValue}>
+                      {profile.followers_count}
+                    </Text>
+                    <Text style={styles.statLabel}>Followers</Text>
+                  </View>
+
+                  <View>
+                    <Text style={styles.statValue}>
+                      {profile.following_count}
+                    </Text>
+                    <Text style={styles.statLabel}>Following</Text>
+                  </View>
+                </View>
+              </View>
             </View>
+
+            {profile.bio ? <Text style={styles.bio}>{profile.bio}</Text> : null}
+
+            <View style={[globalStyles.divider, styles.divider]} />
           </View>
-        </View>
-      </View>
-
-      {profile.bio ? <Text style={styles.bio}>{profile.bio}</Text> : null}
-
-      <View style={[globalStyles.divider, styles.divider]} />
+        }
+        ListEmptyComponent={
+          postsLoading ? (
+            <View style={[globalStyles.center, styles.emptyState]}>
+              <ActivityIndicator color={Colors.primary} />
+            </View>
+          ) : postsError ? (
+            <View style={[globalStyles.card, styles.emptyCard]}>
+              <Text style={globalStyles.bodyError}>{postsError}</Text>
+            </View>
+          ) : (
+            <View style={[globalStyles.card, styles.emptyCard]}>
+              <Ionicons
+                name="newspaper-outline"
+                size={28}
+                color={Colors.textSecondary}
+              />
+              <Text style={styles.emptyTitle}>No posts yet</Text>
+              <Text style={[globalStyles.bodyMuted, styles.emptyText]}>
+                Posts you share will appear here.
+              </Text>
+            </View>
+          )
+        }
+        contentContainerStyle={styles.listContent}
+        renderItem={({ item }) => (
+          <PostCard
+            post={item}
+            isOwnPost={item.authorId === userId}
+            onLike={() => toggleLike(item)}
+            onDelete={() => handleDeletePost(item)}
+          />
+        )}
+      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  listContent: {
+    flexGrow: 1,
     paddingTop: Spacing.md,
+    paddingBottom: Spacing.xxl,
+    gap: Spacing.md,
   },
   topBar: {
     flexDirection: "row",
@@ -250,5 +346,21 @@ const styles = StyleSheet.create({
   },
   divider: {
     marginTop: Spacing.lg,
+  },
+  emptyState: {
+    paddingVertical: Spacing.xxxl,
+  },
+  emptyCard: {
+    alignItems: "center",
+    gap: Spacing.sm,
+    paddingVertical: Spacing.xxl,
+  },
+  emptyTitle: {
+    fontSize: FontSize.md,
+    fontWeight: FontWeight.semibold,
+    color: Colors.text,
+  },
+  emptyText: {
+    textAlign: "center",
   },
 });

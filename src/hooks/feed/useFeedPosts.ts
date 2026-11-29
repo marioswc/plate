@@ -8,18 +8,33 @@ import {
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Alert } from "react-native";
 
-export function useFeedPosts(userUid?: string) {
+export interface UseFeedPostsOptions {
+  authorUid?: string;
+  enabled?: boolean;
+}
+
+export function useFeedPosts(
+  userUid?: string,
+  options?: UseFeedPostsOptions,
+) {
+  const authorUid = options?.authorUid;
+  const enabled = options?.enabled ?? true;
   const [posts, setPosts] = useState<FeedPost[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(enabled);
   const [error, setError] = useState<string | null>(null);
   const pendingLikes = useRef(new Set<string>());
   const pendingFollows = useRef(new Set<string>());
 
   const fetchPosts = useCallback(async () => {
+    if (!enabled) {
+      setLoading(false);
+      return;
+    }
+
     setLoading(true);
     setError(null);
 
-    const result = await getFeedPosts(userUid);
+    const result = await getFeedPosts(userUid, authorUid);
     if (result.ok) {
       setPosts(result.data);
     } else {
@@ -27,7 +42,7 @@ export function useFeedPosts(userUid?: string) {
     }
 
     setLoading(false);
-  }, [userUid]);
+  }, [userUid, authorUid, enabled]);
 
   useEffect(() => {
     fetchPosts();
