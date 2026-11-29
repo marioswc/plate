@@ -53,6 +53,17 @@ export default function FeedScreen() {
     );
   };
 
+  const handleOpenProfile = (authorId: string) => {
+    if (authorId === session?.user.id) {
+      router.push("/profile" as Href);
+      return;
+    }
+    router.push({
+      pathname: "/feed/user/[id]",
+      params: { id: authorId },
+    } as Href);
+  };
+
   const handleDeletePost = (post: FeedPost) => {
     Alert.alert("Delete post", "Are you sure you want to delete this post?", [
       { text: "Cancel", style: "cancel" },
@@ -115,6 +126,7 @@ export default function FeedScreen() {
           <PostCard
             post={item}
             isOwnPost={item.authorId === session?.user.id}
+            onPressAuthor={handleOpenProfile}
             onLike={() => toggleLike(item)}
             onFollow={() => toggleFollow(item)}
             onDelete={() => handleDeletePost(item)}

@@ -33,6 +33,7 @@ export interface FeedPost {
 interface PostCardProps {
   post: FeedPost;
   isOwnPost?: boolean;
+  onPressAuthor?: (authorId: string) => void;
   onLike?: (postId: string) => void;
   onComment?: (postId: string) => void;
   onFollow?: (authorId: string) => void;
@@ -42,6 +43,7 @@ interface PostCardProps {
 export function PostCard({
   post,
   isOwnPost = false,
+  onPressAuthor,
   onLike,
   onComment,
   onFollow,
@@ -52,7 +54,14 @@ export function PostCard({
   return (
     <View style={[globalStyles.card, styles.card]}>
       <View style={styles.header}>
-        <View style={styles.authorRow}>
+        <Pressable
+          onPress={() => onPressAuthor?.(post.authorId)}
+          disabled={!onPressAuthor}
+          style={({ pressed }) => [
+            styles.authorRow,
+            pressed && onPressAuthor && globalStyles.btnPressed,
+          ]}
+        >
           <Image
             source={
               post.authorAvatar ? { uri: post.authorAvatar } : noProfilePicture
@@ -69,7 +78,7 @@ export function PostCard({
               @{post.authorUsername} · {post.createdAt}
             </Text>
           </View>
-        </View>
+        </Pressable>
 
         {isOwnPost ? (
           onDelete ? (
