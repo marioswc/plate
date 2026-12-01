@@ -12,7 +12,7 @@ import { useUserProfile } from "@/hooks/profile/useUserProfile";
 import { useAuth } from "@/provider/AuthProvider";
 import Ionicons from "@expo/vector-icons/Ionicons";
 import { Image } from "expo-image";
-import { useFocusEffect } from "expo-router";
+import { Href, router, useFocusEffect } from "expo-router";
 import { ReactNode, useCallback, useRef, useState } from "react";
 import {
   ActivityIndicator,
@@ -66,6 +66,10 @@ export function ProfileView({ userId, headerActions }: ProfileViewProps) {
     await Promise.all([refetch(), refetchPosts()]);
     setRefreshing(false);
   }, [refetch, refetchPosts]);
+
+  const handleOpenComments = (postId: string) => {
+    router.push(`/feed/comments/${postId}` as Href);
+  };
 
   const handleDeletePost = (post: FeedPost) => {
     Alert.alert("Delete post", "Are you sure you want to delete this post?", [
@@ -186,6 +190,7 @@ export function ProfileView({ userId, headerActions }: ProfileViewProps) {
             post={item}
             isOwnPost={item.authorId === currentUserId}
             onLike={() => toggleLike(item)}
+            onComment={handleOpenComments}
             onFollow={() => toggleFollow(item)}
             onDelete={() => handleDeletePost(item)}
           />

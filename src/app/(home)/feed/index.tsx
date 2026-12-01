@@ -64,6 +64,10 @@ export default function FeedScreen() {
     } as Href);
   };
 
+  const handleOpenComments = (postId: string) => {
+    router.push(`/feed/comments/${postId}` as Href);
+  };
+
   const handleDeletePost = (post: FeedPost) => {
     Alert.alert("Delete post", "Are you sure you want to delete this post?", [
       { text: "Cancel", style: "cancel" },
@@ -128,6 +132,7 @@ export default function FeedScreen() {
             isOwnPost={item.authorId === session?.user.id}
             onPressAuthor={handleOpenProfile}
             onLike={() => toggleLike(item)}
+            onComment={handleOpenComments}
             onFollow={() => toggleFollow(item)}
             onDelete={() => handleDeletePost(item)}
           />

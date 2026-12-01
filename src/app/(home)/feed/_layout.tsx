@@ -15,6 +15,7 @@ export default function FeedLayout() {
       <Stack.Screen name="index" options={{ headerShown: false }} />
       <Stack.Screen name="create" options={{ title: "New post" }} />
       <Stack.Screen name="user/[id]" options={{ title: "Profile" }} />
+      <Stack.Screen name="comments/[postId]" options={{ title: "Comments" }} />
     </Stack>
   );
 }
