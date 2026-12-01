@@ -1,56 +1,64 @@
-# Welcome to your Expo app 👋
+# Plate
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+Cross-platform fitness and social mobile app built with Expo and React Native. Plate lets users discover exercises, build personalized workout routines, and share their training journey with a fitness community through posts, likes, comments, and user profiles.
 
-## Get started
+<p align="center">
+  <img src="./docs/images/photo1.jpeg" alt="Plate app screenshot 1" width="240" />
+  &nbsp;&nbsp;
+  <img src="./docs/images/photo2.jpeg" alt="Plate app screenshot 2" width="240" />
+</p>
 
-1. Install dependencies
+## Key Features
+
+- **Authentication**: Email/password sign-up and login, Google OAuth, and persistent sessions via Supabase Auth.
+- **Exercise Catalog & Filters**: Browse exercises powered by the MuscleLib API, filter by muscle group, difficulty level, and force type, and inspect detailed instructions and images.
+- **Saved Exercises & Routines**: Bookmark favorite exercises and organize them into custom workout routines.
+- **Social Feed**: Create posts with text, cloud-hosted photos, and attached routines; like posts, comment on posts, delete your own posts/comments, and follow other users.
+- **User Profiles**: View your own profile and other users' profiles from the feed, edit profile details and profile picture, and browse each user's posts and follower/following counts.
+
+## Tech Stack
+
+- **[Expo](https://expo.dev/)** & **[React Native](https://reactnative.dev/)**
+- **[TypeScript](https://www.typescriptlang.org/)**
+- **[Expo Router](https://docs.expo.dev/router/introduction/)**
+- **[Supabase](https://supabase.com/)** (Auth, PostgreSQL with RLS & Cloud Storage)
+- **[MuscleLib API](https://github.com/MuscleLib)** (Exercise catalog)
+
+## Exercises API
+
+Exercise data, filters, and media are powered by **[MuscleLib](https://github.com/MuscleLib)** ([API Docs](https://musclelib-docs.vercel.app/en/docs)).
+
+## Database Schema
+
+Plate uses PostgreSQL on Supabase with Row Level Security (RLS) enabled across all tables, plus Supabase Storage (`photos` bucket) for profile avatars and post images.
+
+![Plate Database Schema](./docs/images/schema-db.svg)
+
+For full table columns, constraints, and RLS policies, see [docs/schema-db.md](./docs/schema-db.md).
+
+## Getting Started
+
+1. **Clone the repository**
 
    ```bash
-   npm install
+   git clone https://github.com/marioswc/plate.git
+   cd plate
    ```
 
-2. Start the app
+2. **Install dependencies**
 
    ```bash
-   npx expo start
+   pnpm install
    ```
 
-In the output, you'll find options to open the app in a
+   _(Or with npm: `npm install`)_
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+3. **Start the development server**
 
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
+   ```bash
+   pnpm start
+   ```
 
-## Get a fresh project
+   _(Or with npm: `npx expo start`)_
 
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+   From the terminal, you can open the app in the **iOS Simulator**, **Android Emulator**, **Expo Go**, or a **Development Build**.

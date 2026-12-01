@@ -1,0 +1,298 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="748" viewBox="0 0 1160 748" role="img" aria-label="Plate Database Schema">
+  <defs>
+    <style>
+      .bg { fill: #0d1117; stroke: #30363d; stroke-width: 1.5; }
+      .card { fill: #161b22; stroke: #30363d; stroke-width: 1.2; }
+      .card-users { fill: #161b22; stroke: #58a6ff; stroke-width: 1.5; }
+      .header { fill: #21262d; }
+      .header-users { fill: #1f2d3d; }
+      .title { font: 600 13px -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; fill: #f0f6fc; }
+      .col { font: 400 12px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #c9d1d9; }
+      .type { font: 400 11px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #8b949e; text-anchor: end; }
+      .pk { font: 600 10px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #f2cc60; }
+      .fk { font: 600 10px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #79c0ff; }
+      .uk { font: 600 10px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; fill: #7ee787; }
+      .sep { stroke: #30363d; stroke-width: 1; }
+      .edge { fill: none; stroke: #6e7681; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; }
+      .edge-accent { fill: none; stroke: #58a6ff; stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round; opacity: 0.75; }
+      .dot { fill: #58a6ff; }
+      .dot-muted { fill: #8b949e; }
+    </style>
+  </defs>
+
+  <!-- Canvas -->
+  <rect class="bg" x="1" y="1" width="1158" height="746" rx="14" />
+
+  <!-- Relationship Connectors -->
+  <!-- users -> posts, likes_post, post_comments (left gutter) -->
+  <path class="edge-accent" d="M 435 186 H 395 V 110 H 330" />
+  <path class="edge-accent" d="M 435 186 H 380 V 338 H 330" />
+  <path class="edge-accent" d="M 435 186 H 365 V 518 H 330" />
+
+  <!-- users -> following_list (center vertical) -->
+  <path class="edge-accent" d="M 580 328 V 410" />
+
+  <!-- users -> routines, routine_exercises, user_saved_exercises (right gutter) -->
+  <path class="edge-accent" d="M 725 186 H 765 V 110 H 830" />
+  <path class="edge-accent" d="M 725 186 H 780 V 314 H 830" />
+  <path class="edge-accent" d="M 725 186 H 795 V 566 H 830" />
+
+  <!-- posts -> likes_post, post_comments (far-left rail) -->
+  <path class="edge" d="M 40 86 H 22 V 314 H 40" />
+  <path class="edge" d="M 40 86 H 12 V 494 H 40" />
+
+  <!-- routines -> posts (top rail) -->
+  <path class="edge" d="M 975 40 V 18 H 185 V 40" />
+
+  <!-- routines -> routine_exercises (far-right rail) -->
+  <path class="edge" d="M 1120 86 H 1142 V 290 H 1120" />
+
+  <!-- Connection Dots -->
+  <circle class="dot" cx="435" cy="186" r="3" />
+  <circle class="dot" cx="725" cy="186" r="3" />
+  <circle class="dot" cx="580" cy="328" r="3" />
+  <circle class="dot" cx="330" cy="110" r="3" />
+  <circle class="dot" cx="330" cy="338" r="3" />
+  <circle class="dot" cx="330" cy="518" r="3" />
+  <circle class="dot" cx="580" cy="410" r="3" />
+  <circle class="dot" cx="830" cy="110" r="3" />
+  <circle class="dot" cx="830" cy="314" r="3" />
+  <circle class="dot" cx="830" cy="566" r="3" />
+  <circle class="dot-muted" cx="40" cy="86" r="3" />
+  <circle class="dot-muted" cx="40" cy="314" r="3" />
+  <circle class="dot-muted" cx="40" cy="494" r="3" />
+  <circle class="dot-muted" cx="185" cy="40" r="3" />
+  <circle class="dot-muted" cx="975" cy="40" r="3" />
+  <circle class="dot-muted" cx="1120" cy="86" r="3" />
+  <circle class="dot-muted" cx="1120" cy="290" r="3" />
+
+  <!-- ==================== LEFT COLUMN ==================== -->
+
+  <!-- Table: posts (x=40, y=40, w=290, h=188) -->
+  <g transform="translate(40, 40)">
+    <rect class="card" width="290" height="188" rx="8" />
+    <path class="header" d="M 8 0 H 282 A 8 8 0 0 1 290 8 V 34 H 0 V 8 A 8 8 0 0 1 8 0 Z" />
+    <line class="sep" x1="0" y1="34" x2="290" y2="34" />
+    <text class="title" x="14" y="22">posts</text>
+
+    <text class="pk" x="14" y="54">PK</text>
+    <text class="col" x="38" y="54">post_id</text>
+    <text class="type" x="276" y="54">uuid</text>
+
+    <text class="fk" x="14" y="78">FK</text>
+    <text class="col" x="38" y="78">user_uid</text>
+    <text class="type" x="276" y="78">uuid</text>
+
+    <text class="col" x="38" y="102">message</text>
+    <text class="type" x="276" y="102">text?</text>
+
+    <text class="col" x="38" y="126">photo_url</text>
+    <text class="type" x="276" y="126">text?</text>
+
+    <text class="fk" x="14" y="150">FK</text>
+    <text class="col" x="38" y="150">routine_id</text>
+    <text class="type" x="276" y="150">uuid?</text>
+
+    <text class="col" x="38" y="174">created_at</text>
+    <text class="type" x="276" y="174">timestamptz</text>
+  </g>
+
+  <!-- Table: likes_post (x=40, y=268, w=290, h=116) -->
+  <g transform="translate(40, 268)">
+    <rect class="card" width="290" height="116" rx="8" />
+    <path class="header" d="M 8 0 H 282 A 8 8 0 0 1 290 8 V 34 H 0 V 8 A 8 8 0 0 1 8 0 Z" />
+    <line class="sep" x1="0" y1="34" x2="290" y2="34" />
+    <text class="title" x="14" y="22">likes_post</text>
+
+    <text class="pk" x="14" y="54">PK</text>
+    <text class="col" x="38" y="54">post_id</text>
+    <text class="type" x="276" y="54">uuid</text>
+
+    <text class="pk" x="14" y="78">PK</text>
+    <text class="col" x="38" y="78">user_uid</text>
+    <text class="type" x="276" y="78">uuid</text>
+
+    <text class="col" x="38" y="102">created_at</text>
+    <text class="type" x="276" y="102">timestamptz</text>
+  </g>
+
+  <!-- Table: post_comments (x=40, y=424, w=290, h=188) -->
+  <g transform="translate(40, 424)">
+    <rect class="card" width="290" height="188" rx="8" />
+    <path class="header" d="M 8 0 H 282 A 8 8 0 0 1 290 8 V 34 H 0 V 8 A 8 8 0 0 1 8 0 Z" />
+    <line class="sep" x1="0" y1="34" x2="290" y2="34" />
+    <text class="title" x="14" y="22">post_comments</text>
+
+    <text class="pk" x="14" y="54">PK</text>
+    <text class="col" x="38" y="54">comment_id</text>
+    <text class="type" x="276" y="54">uuid</text>
+
+    <text class="fk" x="14" y="78">FK</text>
+    <text class="col" x="38" y="78">post_id</text>
+    <text class="type" x="276" y="78">uuid</text>
+
+    <text class="fk" x="14" y="102">FK</text>
+    <text class="col" x="38" y="102">user_uid</text>
+    <text class="type" x="276" y="102">uuid</text>
+
+    <text class="fk" x="14" y="126">FK</text>
+    <text class="col" x="38" y="126">parent_comment_id</text>
+    <text class="type" x="276" y="126">uuid?</text>
+
+    <text class="col" x="38" y="150">content</text>
+    <text class="type" x="276" y="150">text</text>
+
+    <text class="col" x="38" y="174">created_at</text>
+    <text class="type" x="276" y="174">timestamptz</text>
+  </g>
+
+  <!-- ==================== CENTER COLUMN ==================== -->
+
+  <!-- Table: users (x=435, y=140, w=290, h=188) -->
+  <g transform="translate(435, 140)">
+    <rect class="card-users" width="290" height="188" rx="8" />
+    <path class="header-users" d="M 8 0 H 282 A 8 8 0 0 1 290 8 V 34 H 0 V 8 A 8 8 0 0 1 8 0 Z" />
+    <line class="sep" x1="0" y1="34" x2="290" y2="34" />
+    <text class="title" x="14" y="22">users</text>
+
+    <text class="pk" x="14" y="54">PK</text>
+    <text class="col" x="38" y="54">user_uid</text>
+    <text class="type" x="276" y="54">uuid</text>
+
+    <text class="uk" x="14" y="78">UK</text>
+    <text class="col" x="38" y="78">username</text>
+    <text class="type" x="276" y="78">varchar</text>
+
+    <text class="col" x="38" y="102">full_name</text>
+    <text class="type" x="276" y="102">varchar</text>
+
+    <text class="col" x="38" y="126">bio</text>
+    <text class="type" x="276" y="126">text?</text>
+
+    <text class="col" x="38" y="150">avatar_url</text>
+    <text class="type" x="276" y="150">text?</text>
+
+    <text class="col" x="38" y="174">created_at</text>
+    <text class="type" x="276" y="174">timestamptz</text>
+  </g>
+
+  <!-- Table: following_list (x=435, y=410, w=290, h=116) -->
+  <g transform="translate(435, 410)">
+    <rect class="card" width="290" height="116" rx="8" />
+    <path class="header" d="M 8 0 H 282 A 8 8 0 0 1 290 8 V 34 H 0 V 8 A 8 8 0 0 1 8 0 Z" />
+    <line class="sep" x1="0" y1="34" x2="290" y2="34" />
+    <text class="title" x="14" y="22">following_list</text>
+
+    <text class="pk" x="14" y="54">PK</text>
+    <text class="col" x="38" y="54">follower_id</text>
+    <text class="type" x="276" y="54">uuid</text>
+
+    <text class="pk" x="14" y="78">PK</text>
+    <text class="col" x="38" y="78">following_id</text>
+    <text class="type" x="276" y="78">uuid</text>
+
+    <text class="col" x="38" y="102">created_at</text>
+    <text class="type" x="276" y="102">timestamptz</text>
+  </g>
+
+  <!-- Legend (x=435, y=566) -->
+  <g transform="translate(435, 566)">
+    <rect class="card" width="290" height="46" rx="8" />
+    <text class="pk" x="20" y="27">PK</text>
+    <text class="type" x="42" y="27" style="text-anchor: start;">Primary</text>
+    <text class="fk" x="114" y="27">FK</text>
+    <text class="type" x="136" y="27" style="text-anchor: start;">Foreign</text>
+    <text class="uk" x="204" y="27">UK</text>
+    <text class="type" x="226" y="27" style="text-anchor: start;">Unique</text>
+  </g>
+
+  <!-- ==================== RIGHT COLUMN ==================== -->
+
+  <!-- Table: routines (x=830, y=40, w=290, h=140) -->
+  <g transform="translate(830, 40)">
+    <rect class="card" width="290" height="140" rx="8" />
+    <path class="header" d="M 8 0 H 282 A 8 8 0 0 1 290 8 V 34 H 0 V 8 A 8 8 0 0 1 8 0 Z" />
+    <line class="sep" x1="0" y1="34" x2="290" y2="34" />
+    <text class="title" x="14" y="22">routines</text>
+
+    <text class="pk" x="14" y="54">PK</text>
+    <text class="col" x="38" y="54">routine_id</text>
+    <text class="type" x="276" y="54">uuid</text>
+
+    <text class="fk" x="14" y="78">FK</text>
+    <text class="col" x="38" y="78">user_uid</text>
+    <text class="type" x="276" y="78">uuid</text>
+
+    <text class="col" x="38" y="102">name</text>
+    <text class="type" x="276" y="102">varchar</text>
+
+    <text class="col" x="38" y="126">created_at</text>
+    <text class="type" x="276" y="126">timestamptz</text>
+  </g>
+
+  <!-- Table: routine_exercises (x=830, y=220, w=290, h=236) -->
+  <g transform="translate(830, 220)">
+    <rect class="card" width="290" height="236" rx="8" />
+    <path class="header" d="M 8 0 H 282 A 8 8 0 0 1 290 8 V 34 H 0 V 8 A 8 8 0 0 1 8 0 Z" />
+    <line class="sep" x1="0" y1="34" x2="290" y2="34" />
+    <text class="title" x="14" y="22">routine_exercises</text>
+
+    <text class="pk" x="14" y="54">PK</text>
+    <text class="col" x="38" y="54">id</text>
+    <text class="type" x="276" y="54">uuid</text>
+
+    <text class="fk" x="14" y="78">FK</text>
+    <text class="col" x="38" y="78">routine_id</text>
+    <text class="type" x="276" y="78">uuid</text>
+
+    <text class="fk" x="14" y="102">FK</text>
+    <text class="col" x="38" y="102">user_uid</text>
+    <text class="type" x="276" y="102">uuid</text>
+
+    <text class="col" x="38" y="126">exercise_id</text>
+    <text class="type" x="276" y="126">varchar</text>
+
+    <text class="col" x="38" y="150">exercise_name</text>
+    <text class="type" x="276" y="150">varchar</text>
+
+    <text class="col" x="38" y="174">exercise_muscle_group</text>
+    <text class="type" x="276" y="174">varchar</text>
+
+    <text class="col" x="38" y="198">exercise_image</text>
+    <text class="type" x="276" y="198">text?</text>
+
+    <text class="col" x="38" y="222">created_at</text>
+    <text class="type" x="276" y="222">timestamptz</text>
+  </g>
+
+  <!-- Table: user_saved_exercises (x=830, y=496, w=290, h=212) -->
+  <g transform="translate(830, 496)">
+    <rect class="card" width="290" height="212" rx="8" />
+    <path class="header" d="M 8 0 H 282 A 8 8 0 0 1 290 8 V 34 H 0 V 8 A 8 8 0 0 1 8 0 Z" />
+    <line class="sep" x1="0" y1="34" x2="290" y2="34" />
+    <text class="title" x="14" y="22">user_saved_exercises</text>
+
+    <text class="pk" x="14" y="54">PK</text>
+    <text class="col" x="38" y="54">save_id</text>
+    <text class="type" x="276" y="54">uuid</text>
+
+    <text class="fk" x="14" y="78">FK</text>
+    <text class="col" x="38" y="78">user_uid</text>
+    <text class="type" x="276" y="78">uuid</text>
+
+    <text class="col" x="38" y="102">exercise_id</text>
+    <text class="type" x="276" y="102">varchar</text>
+
+    <text class="col" x="38" y="126">exercise_name</text>
+    <text class="type" x="276" y="126">varchar</text>
+
+    <text class="col" x="38" y="150">exercise_muscle_group</text>
+    <text class="type" x="276" y="150">varchar</text>
+
+    <text class="col" x="38" y="174">exercise_image</text>
+    <text class="type" x="276" y="174">text?</text>
+
+    <text class="col" x="38" y="198">created_at</text>
+    <text class="type" x="276" y="198">timestamptz</text>
+  </g>
+</svg>
