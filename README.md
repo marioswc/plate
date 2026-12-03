@@ -3,9 +3,9 @@
 Cross-platform fitness and social mobile app built with Expo and React Native. Plate lets users discover exercises, build personalized workout routines, and share their training journey with a fitness community through posts, likes, comments, and user profiles.
 
 <p align="center">
-  <img src="./docs/images/photo1.jpeg" alt="Plate app screenshot 1" width="240" />
+  <img src="./docs/images/photo1.png" alt="Plate app screenshot 1" width="280" />
   &nbsp;&nbsp;
-  <img src="./docs/images/photo2.jpeg" alt="Plate app screenshot 2" width="240" />
+  <img src="./docs/images/photo2.png" alt="Plate app screenshot 2" width="280" />
 </p>
 
 ## Key Features
@@ -20,7 +20,6 @@ Cross-platform fitness and social mobile app built with Expo and React Native. P
 
 - **[Expo](https://expo.dev/)** & **[React Native](https://reactnative.dev/)**
 - **[TypeScript](https://www.typescriptlang.org/)**
-- **[Expo Router](https://docs.expo.dev/router/introduction/)**
 - **[Supabase](https://supabase.com/)** (Auth, PostgreSQL with RLS & Cloud Storage)
 - **[MuscleLib API](https://github.com/MuscleLib)** (Exercise catalog)
 
